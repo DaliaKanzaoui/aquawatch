@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 100% 97%;
+    --foreground: 200 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 20% 15%;
+
+    /* Maritime theme - Ocean blue */
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Turquoise accent */
+    --secondary: 189 94% 43%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 200 10% 45%;
+
+    /* Cyan accent */
+    --accent: 187 92% 69%;
+    --accent-foreground: 200 20% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Custom maritime colors */
+    --ocean-deep: 200 100% 25%;
+    --ocean-light: 195 100% 85%;
+    --turquoise: 189 94% 43%;
+    --cyan-bright: 187 92% 69%;
+    
+    /* Status colors */
+    --status-excellent: 142 76% 36%;
+    --status-good: 45 93% 47%;
+    --status-warning: 25 95% 53%;
+    --status-danger: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(189 94% 43%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(210 100% 97%) 0%, hsl(195 100% 95%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 200 20% 15%;
+    --sidebar-border: 210 30% 90%;
+    --sidebar-ring: 199 89% 48%;
+  }
+
+  .dark {
+    --background: 200 30% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 200 25% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 200 25% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 189 94% 43%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 20% 20%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 187 92% 69%;
+    --accent-foreground: 200 30% 8%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 189 94% 43%;
+
+    --ocean-deep: 200 100% 15%;
+    --ocean-light: 195 80% 25%;
+    --turquoise: 189 94% 43%;
+    --cyan-bright: 187 92% 69%;
+
+    --status-excellent: 142 76% 36%;
+    --status-good: 45 93% 47%;
+    --status-warning: 25 95% 53%;
+    --status-danger: 0 84% 60%;
+
+    --gradient-ocean: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(189 94% 43%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(200 30% 8%) 0%, hsl(200 25% 12%) 100%);
+
+    --sidebar-background: 200 25% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 189 94% 43%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 20%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 200 20% 20%;
+    --sidebar-ring: 189 94% 43%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(195 100% 95%) 100%);
+  }
+}
+
+@layer utilities {
+  .gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+}
